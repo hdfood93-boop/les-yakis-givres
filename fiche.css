@@ -40,6 +40,8 @@ main { max-width: 1180px; margin: 0 auto; padding: 2.5rem var(--gutter) 4rem; }
 .crumb a { color: var(--or); text-decoration: none; }
 h1 { font-family: var(--display); font-weight: 400; font-size: clamp(1.9rem, 4vw, 3rem); line-height: 1.1; margin-bottom: .8rem; }
 .sub { font-size: 1.15rem; margin-bottom: 1rem; }
+.name-note { margin: -.4rem 0 .9rem; font-weight: 700; font-size: 1.1rem; color: var(--or); }
+.img-note { margin-top: .5rem; font-size: .85rem; color: var(--gris); }
 .desc { color: var(--gris); margin-bottom: 1.4rem; max-width: 52ch; }
 .badges { display: flex; flex-wrap: wrap; gap: .5rem; list-style: none; }
 .badges li { padding: .3rem .8rem; font-size: .9rem; font-weight: 700; background: var(--noir-2); border: 1px solid var(--brique); }

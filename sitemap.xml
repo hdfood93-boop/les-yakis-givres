@@ -147,4 +147,25 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lesyakisgivres.fr/en/products/yakitoris-boeuf-thai.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.lesyakisgivres.fr/es/productos/yakitoris-boeuf-thai.html"/>
   </url>
+  <url>
+    <loc>https://www.lesyakisgivres.fr/produits/nems-crevettes.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lesyakisgivres.fr/produits/nems-crevettes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lesyakisgivres.fr/en/products/nems-crevettes.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lesyakisgivres.fr/es/productos/nems-crevettes.html"/>
+  </url>
+  <url>
+    <loc>https://www.lesyakisgivres.fr/en/products/nems-crevettes.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lesyakisgivres.fr/produits/nems-crevettes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lesyakisgivres.fr/en/products/nems-crevettes.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lesyakisgivres.fr/es/productos/nems-crevettes.html"/>
+  </url>
+  <url>
+    <loc>https://www.lesyakisgivres.fr/es/productos/nems-crevettes.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lesyakisgivres.fr/produits/nems-crevettes.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lesyakisgivres.fr/en/products/nems-crevettes.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lesyakisgivres.fr/es/productos/nems-crevettes.html"/>
+  </url>
 </urlset>
