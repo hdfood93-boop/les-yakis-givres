@@ -168,4 +168,25 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lesyakisgivres.fr/en/products/nems-crevettes.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.lesyakisgivres.fr/es/productos/nems-crevettes.html"/>
   </url>
+  <url>
+    <loc>https://www.lesyakisgivres.fr/produits/gyoza-poulet.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lesyakisgivres.fr/produits/gyoza-poulet.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lesyakisgivres.fr/en/products/gyoza-poulet.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lesyakisgivres.fr/es/productos/gyoza-poulet.html"/>
+  </url>
+  <url>
+    <loc>https://www.lesyakisgivres.fr/en/products/gyoza-poulet.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lesyakisgivres.fr/produits/gyoza-poulet.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lesyakisgivres.fr/en/products/gyoza-poulet.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lesyakisgivres.fr/es/productos/gyoza-poulet.html"/>
+  </url>
+  <url>
+    <loc>https://www.lesyakisgivres.fr/es/productos/gyoza-poulet.html</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://www.lesyakisgivres.fr/produits/gyoza-poulet.html"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://www.lesyakisgivres.fr/en/products/gyoza-poulet.html"/>
+    <xhtml:link rel="alternate" hreflang="es" href="https://www.lesyakisgivres.fr/es/productos/gyoza-poulet.html"/>
+  </url>
 </urlset>
