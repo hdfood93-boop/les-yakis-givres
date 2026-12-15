@@ -1,0 +1,63 @@
+# Blog : après chaque publication, prévient les moteurs et vérifie l'indexation Google.
+# Le résultat est publié en commentaire du ticket « Journal du blog » (notification e-mail de GitHub).
+name: Blog - indexation
+
+on:
+  push:
+    branches: [main]
+    paths: ['blog/**']
+  schedule:
+    - cron: '0 16 * * *'   # suivi quotidien de l'état d'indexation (16 h UTC)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  issues: write
+
+concurrency:
+  group: blog-indexation
+  cancel-in-progress: false
+
+jobs:
+  indexation:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Contrôle des articles
+        run: node _blog/build.mjs --check
+      - name: Nouveaux articles
+        if: github.event_name == 'push'
+        id: nouveaux
+        run: |
+          urls=$(git diff --name-only --diff-filter=A "${{ github.event.before }}" "${{ github.sha }}" -- 'blog/*.html' | grep -v '^blog/index.html$' | sed 's#^#https://www.lesyakisgivres.fr/#' | tr '\n' ' ' || true)
+          echo "urls=$urls" >> "$GITHUB_OUTPUT"
+      - name: Signalement et inspection (nouveaux articles)
+        if: github.event_name == 'push' && steps.nouveaux.outputs.urls != ''
+        env:
+          GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
+          GSC_SITE: ${{ vars.GSC_SITE }}
+        run: node _blog/indexation.mjs nouveaux ${{ steps.nouveaux.outputs.urls }}
+      - name: Suivi quotidien
+        if: github.event_name != 'push'
+        env:
+          GSC_SA_JSON: ${{ secrets.GSC_SA_JSON }}
+          GSC_SITE: ${{ vars.GSC_SITE }}
+        run: node _blog/indexation.mjs suivi
+      - name: Journal du blog (ticket GitHub)
+        if: hashFiles('rapport-indexation.md') != ''
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cat rapport-indexation.md >> "$GITHUB_STEP_SUMMARY"
+          n=$(gh issue list --state open --search 'in:title "Journal du blog"' --json number --jq '.[0].number')
+          if [ -z "$n" ]; then
+            gh issue create --title "Journal du blog" --body "Chaque publication du blog et le suivi d'indexation Google sont notés ici automatiquement. Pour suspendre la publication : passer \"pause\" à true dans _blog/config.json."
+            n=$(gh issue list --state open --search 'in:title "Journal du blog"' --json number --jq '.[0].number')
+          fi
+          gh issue comment "$n" --body-file rapport-indexation.md

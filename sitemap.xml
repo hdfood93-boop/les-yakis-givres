@@ -189,4 +189,8 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://www.lesyakisgivres.fr/en/products/gyoza-poulet.html"/>
     <xhtml:link rel="alternate" hreflang="es" href="https://www.lesyakisgivres.fr/es/productos/gyoza-poulet.html"/>
   </url>
+  <!-- BLOG DEBUT -->
+  <url><loc>https://www.lesyakisgivres.fr/blog/</loc><lastmod>2026-12-15</lastmod></url>
+
+  <!-- BLOG FIN -->
 </urlset>

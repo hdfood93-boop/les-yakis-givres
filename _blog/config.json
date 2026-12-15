@@ -1,0 +1,8 @@
+{
+  "_aide": "pause: true suspend toute publication. Rythme validé par la direction le 2026-12-15 (option 2) : 2 articles par jour pendant 14 jours, puis 1 par jour.",
+  "pause": false,
+  "debut": "2026-12-15",
+  "jours_phase_1": 14,
+  "articles_par_jour_phase_1": 2,
+  "articles_par_jour_ensuite": 1
+}
