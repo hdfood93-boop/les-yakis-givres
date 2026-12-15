@@ -54,6 +54,7 @@ const INTERDITS = [
   [/\b(19|20)\d\d\b/, 'année ou date chiffrée non fournie'],
   [/(minceur|maigrir|regime|bon pour la sante|sain\b|saine\b|riche en proteines|faible en calories|calories|proteine|vitamine|nutri-?score)/, 'allégation santé ou nutrition'],
   [/avis client|nos clients disent|temoignage/, 'avis ou témoignage client (interdit sans source)'],
+  [/alcool|\bmirin\b|\bsake\b|\bvins?\b|\bbieres?\b|spiritueux|liqueur/, "alcool (décision direction 2026-12-15 : ne jamais en parler, même pour dire « sans alcool »)"],
 ];
 
 function texte(html) {
