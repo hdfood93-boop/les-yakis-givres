@@ -55,9 +55,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           cat rapport-indexation.md >> "$GITHUB_STEP_SUMMARY"
-          n=$(gh issue list --state open --search 'in:title "Journal du blog"' --json number --jq '.[0].number')
+          n=$(gh issue list --state all --limit 100 --json number,title --jq '[.[] | select(.title == "Journal du blog")][0].number // empty')
           if [ -z "$n" ]; then
-            gh issue create --title "Journal du blog" --body "Chaque publication du blog et le suivi d'indexation Google sont notés ici automatiquement. Pour suspendre la publication : passer \"pause\" à true dans _blog/config.json."
-            n=$(gh issue list --state open --search 'in:title "Journal du blog"' --json number --jq '.[0].number')
+            url=$(gh issue create --title "Journal du blog" --body "Chaque publication du blog et le suivi d'indexation Google sont notés ici automatiquement. Pour suspendre la publication : passer \"pause\" à true dans _blog/config.json.")
+            n=${url##*/}
           fi
           gh issue comment "$n" --body-file rapport-indexation.md

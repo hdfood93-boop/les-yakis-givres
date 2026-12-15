@@ -111,6 +111,7 @@ function controler(a, fichier, tous) {
   if (/\b(IA|I\.A\.)\b/.test([a.titre, a.description, a.chapeau, texte(a.corps)].join(' '))) err.push("mention « IA »");
 
   // FAQ
+  if (/<h2>[^<]*(questions? fr[eé]quentes|faq)[^<]*<\/h2>/i.test(a.corps)) err.push('pas de section « Questions fréquentes » dans le corps : utiliser le champ faq');
   if (a.faq !== undefined) {
     if (!Array.isArray(a.faq) || a.faq.some(q => typeof q.q !== 'string' || typeof q.r !== 'string' || /[<>]/.test(q.q + q.r))) err.push('faq : liste de { "q": "...", "r": "..." } en texte simple');
   }
