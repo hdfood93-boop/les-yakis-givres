@@ -262,10 +262,7 @@ Ne rien ajouter qui ne figure pas sur la fiche (pas d'ingrédient « secret », 
 
 ### 5.3 Recettes : règles halal et ingrédients
 - **Ingrédients du commerce courants**, trouvables en grande surface : riz, nouilles, vermicelles de riz, galettes, légumes frais ou surgelés, herbes (coriandre, menthe, ciboule), sésame, gingembre, ail, citron vert, sauce soja, vinaigre de riz, miel, sucre, mayonnaise, œufs, fromage frais, etc. Pas d'ingrédient introuvable ou de spécialiste.
-- **Aucune trace d'alcool** : ni mirin, ni saké, ni vin, ni bière, ni alcool de cuisson, ni extrait de vanille alcoolisé. La sauce yakitori traditionnelle contient du mirin et du saké : la version halal les remplace par exemple par :
-  - **à la place du mirin** : vinaigre de riz + sucre ou miel, ou jus de pomme ;
-  - **à la place du saké** : bouillon de volaille halal, ou eau + un trait de jus de citron.
-- **Sauce soja** : préciser « une sauce soja **sans alcool ajouté**, vérifiez l'étiquette ». Certaines sauces soja contiennent de l'alcool.
+- **Ne jamais parler d'alcool** (décision de la direction du 2026-12-15) : aucun article ne mentionne l'alcool, le mirin, le saké, le vin, la bière ni une sauce « sans alcool ». Évoquer ce sujet laisse entendre que les sauces Les Yakis Givrés pourraient en contenir, ce qui est faux et trompeur. Pas d'article sur la sauce yakitori « halal sans alcool », ni sur les « ingrédients à surveiller » de la cuisine japonaise. Les recettes n'utilisent que des ingrédients sans ambiguïté (sauce soja, vinaigre de riz, miel, sucre, gingembre, ail, citron…), sans commentaire sur leur composition. Le contrôle automatique bloque ces mots.
 - **Aucune viande, charcuterie, gélatine ou bouillon non certifiés** : jamais de porc, lardons, jambon, gélatine animale. Si une recette demande un bouillon ou une viande, écrire « certifié halal ».
 - En cas de doute sur un ingrédient (fromage, vinaigre, arôme), **choisis-en un autre** plutôt que d'expliquer.
 - **Quantités** : en lettres et en mesures de cuisine (« deux cuillères à soupe », « un bol », « une poignée »). Pas de grammes, pas de millilitres.
@@ -290,7 +287,7 @@ Rien d'autre comme « fait » sans certitude. Pas de date, pas de chiffre, pas d
 ### 6.1 Champs à produire pour chaque article
 1. `titre` : le H1, texte brut, 65 caractères maximum.
 2. `description` : la description méta, texte brut, 140 à 160 caractères.
-3. `slug` : en minuscules, sans accent, mots séparés par des tirets, 3 à 7 mots, basé sur le mot-clé (exemple : `sauce-yakitori-halal-sans-alcool`). Unique.
+3. `slug` : en minuscules, sans accent, mots séparés par des tirets, 3 à 7 mots, basé sur le mot-clé (exemple : `accompagnement-yakitori-idees`). Unique.
 4. `mot_cle` : le mot-clé cible.
 5. `public` : `grand-public` ou `b2b`.
 6. `produits_lies` : la liste des fiches liées (slugs de la section 2.2).
@@ -378,7 +375,7 @@ Coche chaque ligne. **Une seule case non cochée = l'article n'est pas publié.*
 
 ### Recette (si l'article en contient une)
 - [ ] Tous les ingrédients sont courants et halal.
-- [ ] Aucun alcool : ni mirin, ni saké, ni vin, ni bière ; substituts proposés ; sauce soja « sans alcool ajouté ».
+- [ ] Aucune mention de l'alcool, du mirin, du saké, du vin ou de la bière (même pour dire « sans alcool »).
 - [ ] Aucune viande, gélatine ou bouillon non certifiés halal.
 - [ ] Quantités en lettres et en mesures de cuisine, sans gramme ni millilitre.
 - [ ] Cuisson des brochettes : « selon la fiche produit », avec lien.
