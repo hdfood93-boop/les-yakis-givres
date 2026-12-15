@@ -1,0 +1,53 @@
+/* Blog — complète fiche.css (même charte que l'accueil) */
+.blog, .post { max-width: 1080px; }
+.post { max-width: 820px; }
+.blog h1 span { color: var(--orange); }
+.blog-intro { color: var(--gris); max-width: 60ch; margin-bottom: 2.5rem; }
+.blog-empty { color: var(--gris); padding: 2rem; background: var(--noir-2); border: 1px solid var(--brique); }
+.blog-list { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); gap: 1.5rem; }
+.blog-list a { display: flex; flex-direction: column; gap: .5rem; height: 100%; padding-bottom: 1.2rem; text-decoration: none; background: var(--noir-2); border: 1px solid var(--brique); transition: border-color .2s, transform .2s; }
+.blog-list a:hover { border-color: var(--orange); transform: translateY(-3px); }
+.blog-list img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #171617; }
+.blog-date, .blog-title, .blog-desc { padding: 0 1.2rem; }
+.blog-date { color: var(--or); font-size: .85rem; font-weight: 700; margin-top: .4rem; }
+.blog-title { font-family: var(--display); font-size: 1.2rem; line-height: 1.25; }
+.blog-desc { color: var(--gris); font-size: .95rem; }
+
+.post-date { color: var(--or); font-weight: 700; font-size: .95rem; margin-bottom: 1.5rem; }
+.post-img { background: #171617; margin-bottom: 1.8rem; clip-path: polygon(22px 0, 100% 0, 100% calc(100% - 22px), calc(100% - 22px) 100%, 0 100%, 0 22px); }
+.post-img img { width: 100%; height: auto; max-height: 480px; object-fit: contain; }
+.post-lead { font-size: 1.2rem; font-weight: 500; margin-bottom: 2rem; }
+.post-body h2, .post-faq h2, .post-products h2, .post-more h2 { font-family: var(--display); font-weight: 400; font-size: clamp(1.35rem, 2.4vw, 1.75rem); line-height: 1.2; margin: 2.4rem 0 1rem; }
+.post-body h3 { font-size: 1.15rem; margin: 1.6rem 0 .6rem; color: var(--or); }
+.post-body p, .post-body ul, .post-body ol, .post-body blockquote { margin-bottom: 1.1rem; color: #E8E2DE; }
+.post-body ul, .post-body ol { padding-left: 1.4rem; }
+.post-body li { margin-bottom: .4rem; }
+.post-body a, .post-more a { color: var(--orange); }
+.post-body blockquote { padding: .9rem 1.2rem; background: var(--noir-2); border-left: 3px solid var(--rouge); }
+.post-faq details { padding: 1rem 1.2rem; background: var(--noir-2); border: 1px solid var(--brique); margin-bottom: .6rem; }
+.post-faq summary { cursor: pointer; font-weight: 700; }
+.post-faq details p { margin-top: .7rem; color: var(--gris); }
+.post-cta { margin: 3rem 0; padding: 1.8rem; background: linear-gradient(170deg, var(--rouge), var(--rouge-fonce)); }
+.post-cta-title { font-family: var(--display); font-size: 1.4rem; margin-bottom: .4rem; }
+.post-cta p { margin-bottom: 1.1rem; }
+.cards { list-style: none; display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1rem; }
+.cards a { display: block; text-decoration: none; background: var(--noir-2); border: 1px solid var(--brique); }
+.cards a:hover { border-color: var(--orange); }
+.cards img { width: 100%; aspect-ratio: 4 / 3; object-fit: contain; background: #171617; }
+.cards span { display: block; padding: .7rem .9rem; font-weight: 700; }
+.cards b { margin-left: .3rem; padding: .1rem .45rem; font-size: .75rem; background: var(--rouge); }
+.post-more ul { padding-left: 1.2rem; display: grid; gap: .5rem; }
+
+.bfoot { padding: 3.5rem var(--gutter) 2rem; background: #080709; border-top: 3px solid var(--rouge); }
+.bfoot-grid { max-width: 1180px; margin: 0 auto 2.5rem; display: grid; grid-template-columns: 2fr 1fr 1fr 1fr; gap: 2.5rem; }
+.bfoot-brand { display: flex; align-items: center; gap: .7rem; text-decoration: none; margin-bottom: 1rem; }
+.bfoot-brand img { width: 44px; height: 44px; border-radius: 50%; }
+.bfoot-brand span { font-family: var(--display); font-size: 1.2rem; }
+.bfoot p { color: var(--gris); font-size: .95rem; max-width: 34ch; }
+.bfoot h2 { font-size: 1rem; font-weight: 700; margin-bottom: 1rem; }
+.bfoot ul { list-style: none; display: grid; gap: .55rem; }
+.bfoot ul a { color: var(--gris); text-decoration: none; font-size: .95rem; }
+.bfoot ul a:hover { color: var(--orange); }
+.bfoot-copy { max-width: 1180px; margin: 0 auto; padding-top: 1.5rem; border-top: 1px solid var(--brique); font-size: .85rem; }
+@media (max-width: 860px) { .bfoot-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 520px) { .bfoot-grid { grid-template-columns: 1fr; } }
