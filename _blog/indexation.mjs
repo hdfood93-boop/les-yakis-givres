@@ -59,6 +59,13 @@ async function jetonGoogle() {
   return j.access_token;
 }
 
+// Le compte de service, propriétaire validé du domaine (API Site Verification),
+// doit ajouter lui-même la propriété à sa liste Search Console. Sans effet si c'est déjà fait.
+async function ajouterPropriete(token) {
+  const r = await fetch(`https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(GSC_SITE)}`, { method: 'PUT', headers: { Authorization: `Bearer ${token}` } });
+  if (!r.ok) log(`- ⚠️ Ajout de la propriété ${GSC_SITE} dans la Search Console : ÉCHEC ${r.status} ${(await r.text()).slice(0, 300)}`);
+}
+
 async function soumettreSitemap(token) {
   const u = `https://www.googleapis.com/webmasters/v3/sites/${encodeURIComponent(GSC_SITE)}/sitemaps/${encodeURIComponent(SITEMAP)}`;
   const r = await fetch(u, { method: 'PUT', headers: { Authorization: `Bearer ${token}` } });
@@ -76,7 +83,7 @@ async function inspecter(token, urls) {
     });
     const j = await r.json();
     const s = j.inspectionResult?.indexStatusResult;
-    const etat = s ? `${s.verdict === 'PASS' ? '✅' : '⏳'} ${s.coverageState || s.verdict}` : `erreur ${r.status}`;
+    const etat = s ? `${s.verdict === 'PASS' ? '✅' : '⏳'} ${s.coverageState || s.verdict}` : `erreur ${r.status}${j.error?.message ? ` (${j.error.message.slice(0, 120)})` : ''}`;
     log(`| ${url.replace(BASE, '')} | ${etat} | ${s?.lastCrawlTime ? s.lastCrawlTime.slice(0, 10) : 'pas encore'} |`);
     await pause(1500);
   }
@@ -93,7 +100,7 @@ function articlesRecents(jours) {
 const [mode, ...args] = process.argv.slice(2);
 let token = null;
 if (process.env.GSC_SA_JSON) {
-  try { token = await jetonGoogle(); } catch (e) { log(`- ⚠️ ${e.message}`); }
+  try { token = await jetonGoogle(); await ajouterPropriete(token); } catch (e) { log(`- ⚠️ ${e.message}`); }
 }
 
 if (mode === 'nouveaux') {
